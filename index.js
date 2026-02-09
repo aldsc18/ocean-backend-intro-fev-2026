@@ -11,11 +11,14 @@ app.get('/oi', (req, res) => {
 })
 const lista = ['Rick Sanchez', 'Mory Smitch', 'Beth Smith']
 
-app.get('/personagens', (req, res) => {
+app.get('/personagens', (req, res) => { 
+  res.send(lista)
+})
+
+app.get('/personagens:id', (req, res) => {
   const id = req.params.id
 
   const personagem = lista[id-1]
-
   res.send(personagem)})
  
 app.listen(3000, () => {
